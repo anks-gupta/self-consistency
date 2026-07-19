@@ -42,6 +42,8 @@ This project demonstrates an advanced implementation of the **Self-Consistency t
    OPENAI_API_KEY=your_openai_key
    ANTHROPIC_API_KEY=your_anthropic_key
    GEMINI_API_KEY=your_gemini_key
+   RATE_LIMIT_MAX=5
+   RATE_LIMIT_WINDOW_MS=60000
    ```
 
 3. **Run the Development Server**:
@@ -55,8 +57,3 @@ This project demonstrates an advanced implementation of the **Self-Consistency t
 - **Strategy Pattern**: Abstracted the LLM providers (`LLMProvider` interface) to easily swap or add new models without changing orchestration logic.
 - **Facade Pattern**: The `OrchestratorService` acts as a facade, hiding the complexity of parallel execution, error handling, anonymization, and synthesis from the Next.js API route.
 - **Client-Server Separation**: The frontend remains strictly responsible for UI state, while the Next.js API route handles the secure execution of API calls, preventing secret leakage.
-
-## ☁️ Deployment
-
-This project is fully production-ready and optimized for **Vercel**. 
-Simply connect your GitHub repository to Vercel and add the three environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) in the Vercel dashboard. The in-memory rate limiter will automatically function per-serverless-container.
