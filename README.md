@@ -1,6 +1,15 @@
 # Multi-Model Consensus Engine (Self-Consistency)
 
-This project demonstrates an advanced implementation of the **Self-Consistency technique** in Generative AI. It queries multiple distinct Large Language Models (LLMs) with the exact same prompt, collects their diverse insights, and uses a designated evaluator model to synthesize a final, highly accurate, and objective consensus.
+This is a **UI-based** web application that demonstrates an advanced implementation of the **Self-Consistency technique** in Generative AI. 
+
+### Core Project Information:
+- **Interface Type:** UI-Based (built with Next.js and Tailwind CSS).
+- **Models/Providers Used:** 
+  - OpenAI (`gpt-4o-mini`)
+  - Anthropic (`claude-3-haiku-20240307`)
+  - Google (`gemini-1.5-flash`)
+- **How It Works / Self-Consistency Flow:** 
+  Instead of relying on a single AI, the application queries three distinct models concurrently with the exact same prompt. It collects their diverse insights, and then passes those raw responses (blind/anonymized) to a designated evaluator model. The evaluator fact-checks the inputs, identifies the strongest reasoning, and synthesizes a final, highly accurate consensus answer.
 
 ## ✨ Features
 
