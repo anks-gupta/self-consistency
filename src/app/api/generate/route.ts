@@ -1,11 +1,10 @@
 import { NextResponse } from 'next/server';
 import { OrchestratorService } from '@/lib/llm/orchestrator';
 
-// Simple in-memory rate limiter (Note: In a distributed Vercel environment, 
-// this is per-serverless-container, but it's great for basic protection in an assignment)
+// Simple in-memory rate limiter
 const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
-const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 5; 
-const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS) || 60000; 
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 5;
+const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS) || 60000;
 
 export async function POST(req: Request) {
   try {
