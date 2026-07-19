@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Multi-Model Consensus Engine (Self-Consistency)
 
-## Getting Started
+This project demonstrates an advanced implementation of the **Self-Consistency technique** in Generative AI. It queries multiple distinct Large Language Models (LLMs) with the exact same prompt, collects their diverse insights, and uses a designated evaluator model to synthesize a final, highly accurate, and objective consensus.
 
-First, run the development server:
+## ✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Concurrent Multi-Model Execution**: Queries OpenAI, Anthropic Claude, and Google Gemini simultaneously to minimize latency.
+- **Blind Meta-Evaluation**: The evaluator model receives anonymized responses (e.g., `Model_1`, `Model_2`) to completely eliminate implicit bias towards its own generation style.
+- **Unified Formatting**: All models are strictly instructed via the system prompt to output well-structured Markdown, ensuring a level playing field for evaluation.
+- **In-Memory Rate Limiting**: Built-in backend rate limiter (5 requests/minute per IP) prevents API abuse in production environments.
+- **Stunning UI/UX**: 
+  - Sleek dark-mode aesthetic featuring glassmorphism and subtle micro-animations.
+  - Fully integrated **Markdown rendering** for both the final consensus and raw model outputs (supporting tables, lists, and code blocks).
+  - Responsive **Expand Modal** that allows users to seamlessly read individual model outputs in a full-screen view.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ How It Works
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **User Input**: A user submits a prompt via the Next.js frontend.
+2. **Parallel Generation**: The backend triggers OpenAI, Claude, and Gemini concurrently.
+3. **Anonymized Evaluation**: The raw responses are stripped of their provider labels and sent to the Evaluator (Claude) in a blind-review meta-prompt.
+4. **Synthesis**: The evaluator analyzes the inputs, fact-checks inconsistencies, identifies the strongest points, and generates a refined, definitive answer.
+5. **Display**: The UI dynamically clears the input box, displays the original context, and gracefully presents both the synthesized consensus and the raw model breakdowns.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Tech Stack
 
-## Learn More
+- **Framework**: [Next.js (App Router)](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) & [Shadcn UI](https://ui.shadcn.com/)
+- **Markdown**: `react-markdown` & `@tailwindcss/typography`
+- **AI SDKs**: `openai`, `@anthropic-ai/sdk`, `@google/genai`
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Setup & Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Environment Variables**:
+   Create a `.env` file in the root directory and add your API keys:
+   ```env
+   OPENAI_API_KEY=your_openai_key
+   ANTHROPIC_API_KEY=your_anthropic_key
+   GEMINI_API_KEY=your_gemini_key
+   ```
 
-## Deploy on Vercel
+3. **Run the Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🏗️ Design Patterns Used
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Strategy Pattern**: Abstracted the LLM providers (`LLMProvider` interface) to easily swap or add new models without changing orchestration logic.
+- **Facade Pattern**: The `OrchestratorService` acts as a facade, hiding the complexity of parallel execution, error handling, anonymization, and synthesis from the Next.js API route.
+- **Client-Server Separation**: The frontend remains strictly responsible for UI state, while the Next.js API route handles the secure execution of API calls, preventing secret leakage.
+
+## ☁️ Deployment
+
+This project is fully production-ready and optimized for **Vercel**. 
+Simply connect your GitHub repository to Vercel and add the three environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) in the Vercel dashboard. The in-memory rate limiter will automatically function per-serverless-container.
